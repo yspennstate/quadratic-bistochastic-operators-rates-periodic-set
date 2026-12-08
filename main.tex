@@ -1,0 +1,621 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+
+\title[Uniform rates and periodic points of bistochastic operators]{Quadratic bistochastic operators: uniform convergence rates and the periodic set}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+A quadratic stochastic operator $V$ on the probability simplex $\Delta_m$ is bistochastic in the sense of Ganikhodzhaev if $V(x)$ is majorized by $x$ for every $x$. Every orbit of such an operator approaches a periodic orbit, and for interior starting points the limiting orbit and its phase are known explicitly. We study the whole periodic set and the speed of convergence uniformly over starting points. The periodic set is determined by the zero pattern of the coefficients: a point is periodic exactly when each of its level sets, and the union of any two of them, is a recurrent set of the support map. One coordinate permutation $\pi$ acts on all periodic points, and the least common multiple of all periods is the order of $\pi$. Periods are bounded by Landau's function $g(m)$, and for $m\ge3$ this bound is attained by operators that are not coordinate permutations. On the open simplex every period of an operator that is not a coordinate permutation is at most $g(m-2)$, and this bound is sharp. For the worst-case distance $E_n$ between $V^n(x)$ and the phase of $x$, exactly one of three things happens: $E_n$ decays geometrically, $E_n$ is of exact order $1/n$, or $E_n$ is bounded below by a positive constant. The trichotomy is decided by primitivity of finitely many products of doubly stochastic matrices read off the coefficients, and it can be tested in polynomial time. For three coordinates the constant $\lim nE_n$ in the $1/n$ case is explicit.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Delta=\Delta_m=\{x\in\R^m:x_i\ge0,\ \sum_ix_i=1\}$, $m\ge2$, and $[m]=\{1,\dots,m\}$. A quadratic stochastic operator is a map
+\[
+ V(x)_k=\sum_{i,j=1}^m p_{ij,k}\,x_ix_j,\qquad p_{ij,k}=p_{ji,k}\ge0,\qquad \sum_{k}p_{ij,k}=1 .
+\]
+For $x,y\in\R^m$ write $y\prec x$ ($y$ is majorized by $x$) if the sum of the $k$ largest entries of $y$ is at most that of $x$ for every $k$, with equality for $k=m$. Ganikhodzhaev~\cite{Gan93} called $V$ bistochastic if $V(x)\prec x$ for all $x\in\Delta$ and gave conditions on the coefficients for this property (see~\cite[Theorem~8]{GMR11}); Ganikhodzhaev and Shahidi~\cite{GS10} studied the convex set of these operators and an analogue of Birkhoff's theorem for it. Problem~13 of the survey of Ganikhodzhaev, Mukhamedov and Rozikov~\cite{GMR11} asks to investigate the behaviour of trajectories of quadratic bistochastic operators.
+
+Several facts are known. Every $\omega$-limit set is finite (Ganikhodzhaev; see~\cite[Theorem~2.1]{Mak21}). An operator is regular, that is every orbit converges, if and only if it has no periodic points other than fixed points (Saburov~\cite{Sab16} and Abdulghafor, Shahidi, Zeki and Turaev~\cite{ASZT16}; see~\cite[Theorem~2.2]{Mak21}). On $\Delta_3$ an operator that is not a coordinate permutation has no interior periodic points other than fixed points, which fails for larger $m$~\cite{ASZT16}. Saburov proved that positive and diagonally positive quadratic doubly stochastic operators are regular~\cite{Sab18,Sab17}, and Makhmudov that strictly regular operators are dense~\cite{Mak21}. A preprint of Shahidi and Ganikhodzhaev~\cite{SG12} stated that, except for certain points, trajectories of doubly stochastic operators tend to the centre of the simplex; it was withdrawn, and the withdrawal note refers to a counterexample in~\cite[p.~72, Example~I.5]{MOA11}.
+
+\subsection*{The pointwise phase formula}
+A public submission dated 1 December 2026~\cite{N26} makes the limiting cycle explicit for each starting point. Let $A$ be the doubly stochastic matrix $A_{ki}=\frac2m\sum_jp_{ij,k}-\frac1m$ (the derivative of $V$ at the barycentre, made affine), and let $\Pi$ average a vector separately on each cyclic class of the directed graph of $A$. For $x$ in the open simplex,~\cite{N26} shows that $V^n(x)-A^n\Pi x\to0$, that the total mass on each cyclic class is transported exactly to the next class by $V$, that the error decays geometrically at a rate depending on $\min_ix_i$, that boundary inputs are handled by following the support until it repeats and using products of face matrices, that the interior periodic points are exactly the positive class-constant vectors, and that the largest period of an interior periodic point, over all operators on $m$ coordinates, is Landau's function $g(m)$, the maximal order of a permutation of $m$ letters~\cite{Lan03,Mil87}, attained by a coordinate permutation. We use these results as the starting point. Where we need them we reprove them in the form we use (Proposition~\ref{prop:facephase} and Proposition~\ref{prop:Aclasses}); the proofs are short given the lemmas of Section~\ref{sec:prelim}.
+
+\subsection*{Results}
+Two questions are left open by the pointwise picture. The first concerns the periodic set as a whole, including the boundary; the second concerns the speed of convergence uniformly over starting points, since the rate in~\cite{N26} degenerates at the boundary.
+
+Let $F$ be the support map, $F(S)=\{k: p_{ij,k}>0\text{ for some }i,j\in S\}$ for $S\subseteq[m]$, and let $\cR$ be the family of sets lying on cycles of $F$ (including $\emptyset$ and $[m]$). Theorem~\ref{thm:periodic} shows that $x$ is periodic if and only if each of its positive level sets and each union of two of them belongs to $\cR$; that a single permutation $\pi$ of $[m]$, constructed from $\cR$ alone, satisfies $V(x)=\pi x$ for every periodic $x$; and that the least common multiple of all periods equals the order $D$ of $\pi$. Theorem~\ref{thm:periods} gives the period bounds: all periods divide $D\le g(m)$, the bound $g(m)$ is attained for $m\ge3$ by a genuinely quadratic operator, and on the open simplex an operator that is not a coordinate permutation has all periods at most $g(m-2)$, which is sharp.
+
+For the rates, let $\varphi_n(x)$ be the phase of $x$ at time $n$, i.e.\ the point at time $n$ of the unique periodic orbit approached by the orbit of $x$, and
+\[
+ E_n(V)=\sup_{x\in\Delta}\|V^n(x)-\varphi_n(x)\|_2 .
+\]
+Theorem~\ref{thm:uniform} characterizes $E_n\to0$ by the condition that every periodic point be constant on the parts of a partition $\cP$ of $[m]$ defined from $\cR$ (equivalently, on the cyclic classes of $A$). Theorem~\ref{thm:trichotomy} shows that $E_n$ is either $O(\theta^n)$ for some $\theta<1$, or of exact order $1/n$, or bounded below by a positive constant, and identifies the cases by primitivity of return products of explicit doubly stochastic matrices. The key estimate is inequality~\eqref{eq:key} below, in which the contraction of a part of small mass $s$ is linear in $s$. The order $1/n$ occurs already for $m=3$, with $\lim nE_n=1/(e\sqrt2)$ for the operator~\eqref{eq:sharp}, and Proposition~\ref{prop:three} computes $\lim nE_n$ for every three-coordinate operator in this class. Theorem~\ref{thm:algorithm} shows that the classification takes polynomially many operations in $m$ and depends only on the zero pattern of the coefficients.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $B(x,y)_k=\sum_{i,j}p_{ij,k}x_iy_j$ for the symmetric bilinear map with $V(x)=B(x,x)$; we use the same formula for $V$ on all of $\R^m$. For $S\subseteq[m]$ nonempty, $\Delta_S=\{x\in\Delta:\supp x\subseteq S\}$, $u_S$ is the uniform probability vector on $S$, and $\operatorname{relint}\Delta_S$ is the set of $x\in\Delta_S$ positive on $S$. For $x\in\Delta$ the \emph{level sets} of $x$ are the nonempty sets $\{i:x_i=a\}$ with $a>0$. For a permutation $\sigma$ of $[m]$ we write $(\sigma x)_{\sigma(i)}=x_i$ and $\sigma S=\{\sigma(i):i\in S\}$, so that $\sigma u_S=u_{\sigma S}$. A vector $y$ is a \emph{rearrangement} of $x$ if the two have the same entries counted with multiplicity. For finite sets $S,S'$ of equal size, a matrix $(D_{ki})_{k\in S',i\in S}$ with nonnegative entries and all row and column sums equal to one is called doubly stochastic; it maps $\R^S$ to $\R^{S'}$. For $v\in\R^S$ let $P_{S\to S'}(v)\subseteq\R^{S'}$ be the convex hull of the vectors whose entries are a rearrangement of those of $v$. Norms are Euclidean unless indicated.
+
+\begin{lemma}\label{lem:major}
+\begin{enumerate}
+\item[(a)] For $x,y\in\R^r$, $y\prec x$ if and only if $y=Dx$ for a doubly stochastic $D$, if and only if $y$ lies in the convex hull of the rearrangements of $x$. If $x\in\Delta_S$, $y\in\Delta_{S'}$ with $|S|=|S'|$, then $y\prec x$ in $\R^m$ if and only if $y|_{S'}\in P_{S\to S'}(x|_S)$.
+\item[(b)] For doubly stochastic $D$ and any real vector $v$,
+\begin{equation}\label{eq:rowvar}
+ \|v\|^2-\|Dv\|^2=\sum_k\sum_iD_{ki}\big(v_i-(Dv)_k\big)^2 .
+\end{equation}
+In particular $\|Dv\|\le\|v\|$. If $\|Dv\|=\|v\|$, then $Dv$ is a rearrangement of $v$; more precisely, for each value $a$, the rows $k$ with $(Dv)_k=a$ are supported in $\{i:v_i=a\}$, and the columns in $\{i:v_i=a\}$ have all their mass in these rows, whose number equals $|\{i:v_i=a\}|$.
+\item[(c)] If $x\in\Delta$ and $y\prec x$, then $\max y\le\max x$, $\min y\ge\min x$, $|\supp y|\ge|\supp x|$, and if $|\supp y|=|\supp x|$ the smallest positive entry of $y$ is at least that of $x$. Moreover $\|y\|\le\|x\|$, with equality only if $y$ is a rearrangement of $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is the theorem of Hardy, Littlewood and P\'olya together with Birkhoff's theorem~\cite[Chapter~2]{MOA11}; the second sentence holds because the decreasing rearrangements of $x$ and $y$ in $\R^m$ are those of $x|_S$ and $y|_{S'}$ followed by zeros. (b) Expand the right side using that rows and columns sum to one. If equality holds, each row $k$ reads only entries $i$ with $v_i=(Dv)_k$. Let $C_a=\{i:v_i=a\}$ and $n_a$ the number of rows with $(Dv)_k=a$. These rows have total mass $n_a$, all of it in the columns $C_a$, whose total mass is $|C_a|$; hence $n_a\le|C_a|$, and summing over $a$ gives equality for every $a$, so the columns in $C_a$ have no mass elsewhere. (c) The first inequality is the case $k=1$ of majorization; the minimum is $1$ minus the sum of the $m-1$ largest entries. If $|\supp y|=r'<r=|\supp x|$, the $r'$ largest entries of $y$ sum to $1$ while those of $x$ do not. If both supports have size $r$, the smallest positive entry is $1$ minus the sum of the $r-1$ largest. The last statement follows from (a) and (b).
+\end{proof}
+
+\begin{lemma}[finite limit sets; Ganikhodzhaev, see~\cite{Mak21}]\label{lem:phase}
+For every $x\in\Delta$ there is a unique sequence $(\varphi_n(x))_{n\ge0}$ of periodic points with $V(\varphi_n(x))=\varphi_{n+1}(x)$ and $\|V^n(x)-\varphi_n(x)\|\to0$.
+\end{lemma}
+
+\begin{proof}
+The sums of the $k$ largest entries of $V^n(x)$ are nonincreasing in $n$, so the decreasing rearrangement of $V^n(x)$ converges to some $w$, and the $\omega$-limit set $\Omega$ of $x$ is contained in the finite set of rearrangements of $w$. Since $V$ is continuous and $\Delta$ is compact, $V(\Omega)=\Omega$. Let $3\varepsilon$ be the smallest distance between distinct points of $\Omega$ (any $\varepsilon>0$ if $\Omega$ is a point) and choose $0<\delta\le\varepsilon$ with $\|V(a)-V(z)\|<\varepsilon$ whenever $z\in\Omega$ and $\|a-z\|<\delta$. By compactness there is $N$ such that for $n\ge N$ the point $V^n(x)$ lies within $\delta$ of some, necessarily unique, $z_n\in\Omega$. Then $V^{n+1}(x)$ is within $\varepsilon$ of $V(z_n)$ and within $\varepsilon$ of $z_{n+1}$, so $z_{n+1}=V(z_n)$. Repeating this with a smaller $\delta$ produces the same $z_n$ for large $n$, so $V^n(x)-z_n\to0$. Every point of $\Omega$ equals $z_n$ for infinitely many $n$, so $z_N$ is periodic; extend $z_n$ to $n<N$ along its cycle. Two periodic sequences whose difference tends to zero coincide.
+\end{proof}
+
+\begin{lemma}[supports]\label{lem:supp}
+\begin{enumerate}
+\item[(a)] $\supp V(x)=F(\supp x)$ for $x\in\Delta$; $F$ is monotone, $F(\emptyset)=\emptyset$ and $|F(S)|\ge|S|$.
+\item[(b)] $F$ permutes $\cR$, and $|F(S)|=|S|$ for $S\in\cR$; $[m]\in\cR$.
+\item[(c)] If $|F(S)|=|S|$, then $V(u_S)=u_{F(S)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The coefficient of $V(x)_k$ is a sum of nonnegative terms $p_{ij,k}x_ix_j$, positive exactly when $k\in F(\supp x)$. The inequality follows from Lemma~\ref{lem:major}(c) applied to $u_S$. (b) On a cycle of $F$ the sizes are nondecreasing and return, hence constant; a self-map of a finite set is a bijection on the union of its cycles. $|F([m])|\ge m$. (c) $V(u_S)$ has $|S|$ positive entries summing to $1$, each at most $\max u_S=1/|S|$.
+\end{proof}
+
+\begin{proposition}[the permutation $\pi$]\label{prop:pi}
+$\cR$ is closed under finite intersections, and $F(\bigcap_iS_i)=\bigcap_iF(S_i)$ for $S_1,\dots,S_j\in\cR$. There is a permutation $\pi$ of $[m]$ with $\pi S=F(S)$ for all $S\in\cR$, constructed from $\cR$ alone, whose order equals the order $D$ of $F$ on $\cR$. Every permutation $\sigma$ with $\sigma S=F(S)$ for all $S\in\cR$ agrees with $\pi$ on vectors constant on each atom of the Boolean algebra generated by $\cR$.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be a common multiple of the cycle lengths of $S_1,\dots,S_j$ and $T_n=\bigcap_iF^n(S_i)$, so $T_L=T_0$. By monotonicity $F(T_n)\subseteq T_{n+1}$, and by Lemma~\ref{lem:supp}(a) $|T_n|\le|F(T_n)|\le|T_{n+1}|$. Going once around, all these are equalities, so $F(T_n)=T_{n+1}$ and $F^L(T_0)=T_0$, i.e.\ $T_0\in\cR$.
+
+The atoms are the sets $Q=\bigcap_{S\in I}S\setminus\bigcup_{S\in J}S$, where $I\sqcup J=\cR$ and the sets in $I$ are exactly those containing a given element; $[m]\in I$ always. By inclusion--exclusion,
+\[
+ |Q|=\sum_{K\subseteq J}(-1)^{|K|}\Big|\bigcap_{S\in I\cup K}S\Big| .
+\]
+Replacing every $S$ by $F(S)$ leaves every intersection size unchanged (the intersection is in $\cR$, $F$ commutes with intersections and preserves sizes on $\cR$), and $F$ permutes $\cR$. Hence $Q'=\bigcap_{S\in I}F(S)\setminus\bigcup_{S\in J}F(S)$ has $|Q'|=|Q|$, and $Q\mapsto Q'$ is a bijection of the atoms (the inverse uses $F^{-1}$ on $\cR$). Let $\pi$ send the $t$-th smallest element of $Q$ to the $t$-th smallest element of $Q'$. A set $S\in\cR$ is the union of the atoms with $S\in I$, and $F(S)$ is the union of their images, so $\pi S=F(S)$. If $F^n$ is the identity on $\cR$, every atom is mapped to itself by $\pi^n$ in an order-preserving way, so $\pi^n=\mathrm{id}$; conversely $\pi^n=\mathrm{id}$ forces $F^n=\mathrm{id}$ on $\cR$. Finally, if $\sigma S=F(S)$ on $\cR$, then $\sigma Q=\bigcap_{I}\sigma S\setminus\bigcup_J\sigma S=Q'=\pi Q$ for every atom, so $\sigma x=\pi x$ when $x$ is constant on atoms.
+\end{proof}
+
+The following lemma is the main tool. Parts (a) and (b) are the ray identity of~\cite{N26}, which is stated there for both signs of the parameter and for faces of equal size; we include the short proof. Parts (c) and (d), the rigidity statements, are what we add.
+
+\begin{lemma}[face matrices]\label{lem:face}
+Let $S\subseteq[m]$ be nonempty with $S'=F(S)$ and $|S'|=|S|=r$, and put $c=u_S$, $c'=u_{S'}$. Define $A_S:\R^S\to\R^{S'}$ by $A_Sv=\big(2B(c,v)-(\textstyle\sum_iv_i)c'\big)\big|_{S'}$.
+\begin{enumerate}
+\item[(a)] For $v\in\Delta_S$ let $I_v=\{t\in\R:c+t(v-c)\in\Delta_S\}$. This closed interval contains $0$ and $1$, has $0$ in its interior if $v\ne c$, and has $1$ in its interior if moreover $v\in\operatorname{relint}\Delta_S$. The function $G_v(t)=A_Sv+t\,B(v-c,v-c)$ satisfies $V(c+t(v-c))=c'+t\,(G_v(t)-c')$ and $G_v(t)\in P_{S\to S'}(v)$ for $t\in I_v$.
+\item[(b)] $A_S$ is doubly stochastic, and $A_Sc=c'$.
+\item[(c)] If $v\in\Delta_S$ and $A_Sv$ is a rearrangement of $v$, then $V(v)=A_Sv$.
+\item[(d)] If $x\in\operatorname{relint}\Delta_S$ and $V(x)$ is a rearrangement of $x$, then $V(x)=A_Sx$. Let $C_a=\{i\in S:x_i=a\}$ and $C'_a=\{k\in S':V(x)_k=a\}$. Then $|C'_a|=|C_a|$, and every $v\in\Delta_S$ constant on each $C_a$ satisfies $V(v)=A_Sv$, the value of $V(v)$ on $C'_a$ being the value of $v$ on $C_a$.
+\item[(e)] For $S=[m]$, $A=A_{[m]}$ has entries $A_{ki}=\frac2m\sum_jp_{ij,k}-\frac1m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:supp}(c), $V(c)=c'$. $B(c,v)$ is supported in $F(S)=S'$. (a) With $w=v-c$, $V(c+tw)=c'+2tB(c,w)+t^2B(w,w)$, and $c'+2B(c,w)=2B(c,v)-c'=A_Sv$ since $\sum v_i=1$ and $B(c,c)=c'$. The statements on $I_v$ hold because $c$ is positive on $S$. For $t\in I_v\setminus\{0\}$, $y=c+tw\in\Delta_S$ and $V(y)\in\Delta_{S'}$ with $V(y)\prec y$, so by Lemma~\ref{lem:major}(a) $V(y)|_{S'}=\sum_\rho\lambda_\rho\,\rho(y|_S)$, a convex combination of bijections $\rho:S\to S'$ applied to $y|_S$. Since $\rho(c)=c'$, $\rho(y)=c'+t(\rho v-c')$, hence $G_v(t)=c'+(V(y)-c')/t=\sum_\rho\lambda_\rho\rho(v)\in P_{S\to S'}(v)$. At $t=0$ use continuity and closedness. (b) Taking $v=e_i$, $i\in S$, gives that column $i$ of $A_S$ lies in $P_{S\to S'}(e_i)$, the set of probability vectors on $S'$. $A_Sc=2c'-c'=c'$ gives row sums one. (c), (d) Each rearrangement $\rho(v)$ is an extreme point of $P_{S\to S'}(v)$: the linear functional $\langle\cdot,\rho(v)\rangle$ attains its maximum $\|v\|^2$ on $P_{S\to S'}(v)$ only at $\rho(v)$, because $\langle w,\rho(v)\rangle=\|v\|^2-\frac12\|w-\rho(v)\|^2$ for every rearrangement $w$. If the affine path $G_v$ passes through $\rho(v)$ at an interior point of $I_v$, the affine function $t\mapsto\langle G_v(t),\rho(v)\rangle$ attains its maximum at an interior point, so it is constant and $G_v\equiv\rho(v)$ on $I_v$. In (c) the interior point is $t=0$ (if $v=c$ there is nothing to prove) and we read off $V(v)=G_v(1)=G_v(0)=A_Sv$. In (d) the interior point is $t=1$ and we read off $A_Sx=G_x(0)=G_x(1)=V(x)$. Since $\|A_Sx\|=\|x\|$, Lemma~\ref{lem:major}(b) shows that the rows in $C'_a$ are supported in $C_a$, that $|C'_a|=|C_a|$, and that the columns in $C_a$ have all their mass in $C'_a$. Hence for $v$ constant on the sets $C_a$, $A_Sv$ takes on $C'_a$ the value of $v$ on $C_a$ and is a rearrangement of $v$, and (c) gives $V(v)=A_Sv$. (e) $2B(c,e_i)_k-\frac1m=\frac2m\sum_jp_{ij,k}-\frac1m$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:face}(b) recovers the inequalities $\sum_jp_{ij,k}\ge\frac12$ among Ganikhodzhaev's conditions~\cite{Gan93} (see~\cite[Theorem~8]{GMR11}).
+\end{remark}
+
+\begin{remark}[the coefficient conditions are not sufficient]\label{rem:notsufficient}
+Ganikhodzhaev's conditions~\cite{Gan93} include
+\[
+ \sum_{i,j\in\alpha}p_{ij,k}\le|\alpha|\qquad\text{for all }\alpha\subseteq[m]\text{ and }k\in[m],
+\]
+condition~(c) of~\cite[Theorem~8]{GMR11}, which is necessary for bistochasticity. Part~2) of~\cite[Theorem~8]{GMR11} and Corollary~4.3 of the arXiv version of~\cite{GS10} state that it is also sufficient, and the description of the set of bistochastic operators as a polytope in~\cite{GS10} is derived from this. Sufficiency fails for $m=4$. Write $p_{ij,\cdot}=(p_{ij,k})_k=p_{ji,\cdot}$ and let
+\[
+\begin{gathered}
+ p_{11,\cdot}=\tfrac12(e_1+e_4),\quad p_{12,\cdot}=p_{22,\cdot}=p_{23,\cdot}=\tfrac12(e_1+e_3),\quad p_{13,\cdot}=p_{24,\cdot}=\tfrac12(e_2+e_4),\\
+ p_{14,\cdot}=p_{33,\cdot}=\tfrac12(e_3+e_4),\quad p_{34,\cdot}=e_2,\quad p_{44,\cdot}=e_1 .
+\end{gathered}
+\]
+Checking the $15$ sets $\alpha$ and the four values of $k$ shows that the inequality above holds, and so do conditions~(a) and~(b) of~\cite[Theorem~8]{GMR11}, $\sum_{i,j}p_{ij,k}=4$ and $\sum_jp_{ij,k}\ge\frac12$. For $x=(\varepsilon,1-2\varepsilon,\varepsilon,0)$,
+\[
+ V(x)_1=V(x)_3=\tfrac12-\tfrac32\varepsilon^2 ,
+\]
+so the two largest entries of $V(x)$ sum to at least $1-3\varepsilon^2$, which exceeds $1-\varepsilon$, the sum of the two largest entries of $x$, for $0<\varepsilon<\frac13$. Thus $V(x)\not\prec x$; for instance $V(\frac1{10},\frac45,\frac1{10},0)=(\frac{97}{200},\frac1{100},\frac{97}{200},\frac1{50})$. Adding coordinates $j=5,\dots,m$ with $p_{ij,\cdot}=\frac12(e_i+e_j)$ for $i<j$ and $p_{jj,\cdot}=e_j$ preserves conditions (a)--(c) and the violation, so sufficiency fails for every $m\ge4$. Our results use only the definition $V(x)\prec x$.
+\end{remark}
+
+\section{The periodic set}
+
+\begin{lemma}[segments]\label{lem:segment}
+Let $C,E\subseteq[m]$ be disjoint and nonempty with $C,E,C\cup E\in\cR$. Then $V=\pi$ on the segment $[u_C,u_E]$, and $2B(u_C,u_E)=\pi u_C+\pi u_E$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:supp}(c) and Proposition~\ref{prop:pi}, $V(u_T)=u_{F(T)}=\pi u_T$ for $T\in\{C,E,C\cup E\}$. The vector-valued polynomial $t\mapsto V((1-t)u_C+tu_E)-\pi((1-t)u_C+tu_E)$ has degree at most two and vanishes at $t=0$, $t=1$ and $t=|E|/(|C|+|E|)$, where the argument is $u_{C\cup E}$; so it vanishes identically. Writing $V((1-t)a+tb)=(1-t)^2V(a)+2t(1-t)B(a,b)+t^2V(b)$ and $(1-t)\pi a+t\pi b=(1-t)^2\pi a+t^2\pi b+t(1-t)(\pi a+\pi b)$, comparison of the coefficients of $t(1-t)$ gives the second claim.
+\end{proof}
+
+\begin{theorem}\label{thm:periodic}
+Let $V$ be a quadratic bistochastic operator on $\Delta_m$, $m\ge2$, and let $\pi$ and $D$ be as in Proposition~\ref{prop:pi}.
+\begin{enumerate}
+\item[(a)] A point $x\in\Delta$ is periodic if and only if every level set of $x$ and the union of every two distinct level sets belong to $\cR$. In that case every union of level sets of $x$ belongs to $\cR$.
+\item[(b)] Every periodic $x$ satisfies $V(x)=\pi x$. Its least period is the least common multiple of the $F$-cycle lengths of its level sets. Every period divides $D$, and $D$ is the least common multiple of all periods.
+\item[(c)] The periodic set is the union, over all families $\mathcal C$ of pairwise disjoint nonempty sets satisfying the two conditions in (a), of the simplices $\conv\{u_C:C\in\mathcal C\}$.
+\item[(d)] The periodic set, the action of $V$ on it and $D$ are determined by the zero pattern of $(p_{ij,k})$. Any permutation $\sigma$ with $\sigma S=F(S)$ for all $S\in\cR$ satisfies $V(x)=\sigma x$ on the periodic set.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Necessity in (a), and (b). Let $x=x_0$ have period $p$ and $x_n=V^n(x)$. Since $x_{n+1}\prec x_n$ for all $n$ and the orbit returns, all $x_n$ majorize each other, so each is a rearrangement of the previous one. The supports $S_n=\supp x_n$ satisfy $S_{n+1}=F(S_n)$ and return, so $S_n\in\cR$ and $|S_n|$ is constant. Lemma~\ref{lem:face}(d) applied at each phase shows that for every union $U$ of level sets of $x_n$, $V(u_U)=u_{U'}$, where $U'$ is the union of the level sets of $x_{n+1}$ with the same values. Thus $F(U)=U'$, and after $p$ steps $F^p(U)=U$, so $U\in\cR$. In particular a level set $C$ of $x_n$ with value $a$ satisfies $F(C)=\pi C$, and this is the level set of $x_{n+1}$ with value $a$. Hence $\pi x_n$ and $x_{n+1}$ coincide, i.e.\ $V(x_n)=\pi x_n$. Now $\pi^nx=x$ if and only if $\pi^n$ maps each level set $C$ of $x$ onto itself, i.e.\ $F^n(C)=C$, which gives the period formula. Since $\pi^D=\mathrm{id}$, every period divides $D$. For $S\in\cR$ nonempty, $u_S$ has the single level set $S$ and period equal to the $F$-cycle length of $S$; the least common multiple of these lengths is $D$.
+
+Sufficiency in (a). Let $C_1,\dots,C_l$ be the level sets of $x$, with values $a_1,\dots,a_l$, satisfying the two conditions, and write $u_i=u_{C_i}$. By Lemma~\ref{lem:segment}, $2B(u_i,u_j)=\pi u_i+\pi u_j$ for $i\ne j$, and $V(u_i)=\pi u_i$. For $v=\sum_i\lambda_iu_i$ with $\lambda_i\ge0$, $\sum\lambda_i=1$,
+\[
+ V(v)=\sum_i\lambda_i^2\pi u_i+\sum_{i\ne j}\lambda_i\lambda_j\tfrac12(\pi u_i+\pi u_j)=\sum_i\lambda_i\pi u_i=\pi v .
+\]
+In particular $V(x)=\pi x$ ($\lambda_i=a_i|C_i|$). The level sets $\pi C_i=F(C_i)$ of $\pi x$ and their pairwise unions $\pi(C_i\cup C_j)=F(C_i\cup C_j)$ again lie in $\cR$, so by induction $V^n(x)=\pi^nx$ for all $n$, and $V^D(x)=x$.
+
+(c) The computation above shows $V=\pi$ on each simplex $\conv\{u_C:C\in\mathcal C\}$, and $\pi$ maps it onto the simplex of the family $\{\pi C\}$, which satisfies the same conditions; so all its points are periodic. Conversely a periodic point lies in the simplex of the family of its own level sets.
+
+(d) $\cR$, hence $\pi$, depends only on the zero pattern, and so do the conditions in (a). By (a) the level sets of a periodic point lie in $\cR$, so it is constant on the atoms of Proposition~\ref{prop:pi}, and $\sigma x=\pi x$.
+\end{proof}
+
+\begin{remark}
+The permutation $\pi$ depends on the order-preserving convention used in Proposition~\ref{prop:pi}, but by (d) its action on periodic points does not.
+\end{remark}
+
+\begin{remark}[numerical check]\label{rem:check-periodic}
+The program \texttt{code/periodic\_supports.py} compares the test of Theorem~\ref{thm:periodic}(a) with direct exact iteration (a periodic orbit must preserve its sorted entries) on $307{,}302$ operator--state pairs, of which $9{,}059$ are periodic: all $378$ operators on $\Delta_3$ with coefficients in $\{0,\frac12,1\}$ on the rational grids of denominators $18$ and $11$, $190$ seeded operators on $\Delta_4,\Delta_5,\Delta_6$, and the two seven-coordinate examples of Remark~\ref{rem:Dnotperiod}. The test and the iteration agree in every case; output in \texttt{data/periodic\_supports.txt}.
+\end{remark}
+
+\section{Periods}
+
+\begin{theorem}\label{thm:periods}
+Let $V$ be a quadratic bistochastic operator on $\Delta_m$.
+\begin{enumerate}
+\item[(a)] Every period of $V$ divides $D\le g(m)$.
+\item[(b)] For $m\ge3$ there is a quadratic bistochastic operator that is not a coordinate permutation and has a periodic point of period $g(m)$. For $m=2$ an operator that is not a coordinate permutation has only fixed points.
+\item[(c)] If $V$ is not a coordinate permutation, every periodic point in the open simplex has period at most $g(m-2)$ (with $g(0)=g(1)=1$). For every $m\ge2$ there is a quadratic bistochastic operator that is not a coordinate permutation and has a positive periodic point of period $g(m-2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Theorem~\ref{thm:periodic}(b); $D$ is the order of the permutation $\pi$.
+
+(c), upper bound. Let $x$ be a positive periodic point with orbit $x_0,\dots,x_{p-1}$. All $x_n$ have support $[m]$, so Lemma~\ref{lem:face}(d) with $S=S'=[m]$ applies at every phase with the same matrix $A$. Call $i\sim j$ if $(x_n)_i=(x_n)_j$ for all $n$. Since $(x_{n+1})_{\pi(i)}=(x_n)_i$ and the orbit is periodic, $\pi$ maps $\sim$-classes onto $\sim$-classes of the same size, and $\pi^nx=x$ as soon as $\pi^n$ fixes every class as a set. If $A_{ki}>0$, Lemma~\ref{lem:major}(b) gives $(x_n)_i=(Ax_n)_k=(\pi x_n)_k=(x_n)_{\pi^{-1}(k)}$ for every $n$, so $i\sim\pi^{-1}(k)$. If all classes are singletons, then $A$ is the permutation matrix of $\pi$, so $Av=\pi v$ is a rearrangement of $v$ for every $v\in\Delta$, and Lemma~\ref{lem:face}(c) gives $V=\pi$. Otherwise some class has at least two elements. If there are at most $m-2$ classes, the period divides the order of a permutation of at most $m-2$ objects. If there are $m-1$ classes, exactly one has two elements; $\pi$ preserves class sizes, so it fixes that class, and the induced permutation moves at most $m-2$ objects. In both cases the period is at most $g(m-2)$, since $g$ is nondecreasing.
+
+(c), example. Let $\tau$ be the transposition of the coordinates $1,2$, let $U(x)=(1-x_1)x+x_1\tau x$, and let $\pi_0$ fix $1$ and $2$ and act on $\{3,\dots,m\}$ as a permutation of order $g(m-2)$. Since $1=\sum_ix_i$, $U$ is quadratic, and $U(x)=[(1-x_1)I+x_1\tau]x\prec x$. The operator $\pi_0\circ U$ is quadratic bistochastic. It is not a coordinate permutation, because $U(e_1)=U(e_2)=e_2$. If $x$ is positive with $x_1=x_2$ and pairwise distinct entries $x_3,\dots,x_m$, then $\tau x=x$, $U(x)=x$, and $\pi_0x$ has the same form, so the orbit is $\pi_0^nx$, of period $g(m-2)$.
+
+(b) Since $g(m)\ge3$ for $m\ge3$, a permutation $\sigma$ of order $g(m)$ has a cycle $B$ of length $b\ge3$. With $s=\sum_{i\in B}x_i$ let
+\[
+ W_i(x)=(1-s)x_i+x_i^2+\frac{s^2-\sum_{j\in B}x_j^2}{b}\quad(i\in B),\qquad W_i(x)=x_i\quad(i\notin B).
+\]
+$W$ is a quadratic stochastic operator: two distinct parents in $B$ produce a uniformly chosen type in $B$, and every other pair produces one of its two parents with probability $\frac12$ each. To check $W(x)\prec x$, let $s>0$, $y=x_B/s$ and $T_i=y_i^2+(1-\sum_jy_j^2)/b$, so that $W(x)_B=s[(1-s)y+sT]$. Both $T$ and $q_i=y_i(1-y_i)$ are ordered like $y$, the latter because $q_i-q_j=(y_i-y_j)(1-y_i-y_j)$ and $y_i+y_j\le1$. Since $1-\sum_jy_j^2=\sum_jq_j$, for the indices of the $k$ largest $y_i$ we get $\sum(y_i-T_i)=\sum q_i-\frac kb\sum_jq_j\ge0$, as these are also $k$ largest $q_i$. So $T\prec y$, $T=D_1y$ with $D_1$ doubly stochastic, and $W(x)=Dx$ with $D$ equal to $(1-s)I+sD_1$ on $B$ and the identity elsewhere; for $s=0$, $W(x)=x$. The operator $\sigma\circ W$ is quadratic bistochastic. It is not linear: for distinct $a,a',a''\in B$, $W(e_a)=e_a$ and $W(e_{a'})=e_{a'}$, while $W(\frac12(e_a+e_{a'}))_{a''}=\frac1{2b}>0$. If at most one coordinate of $x$ in $B$ is positive, then $\sum_{j\in B}x_j^2=s^2$ and $W(x)=x$; this property is preserved by $\sigma$. Choose one coordinate in each cycle of $\sigma$ and let $x$ have pairwise distinct positive values there and zeros elsewhere. Then $(\sigma W)^nx=\sigma^nx$, of period equal to the order $g(m)$ of $\sigma$.
+
+For $m=2$, $g(2)=2$. A period-two orbit in the open simplex would force $V$ to be a coordinate permutation by (c). On the boundary it would be $e_1\leftrightarrow e_2$, so $p_{11,2}=p_{22,1}=1$; with $V(u_{[2]})=u_{[2]}$ (Lemma~\ref{lem:supp}(c)) this gives $p_{12,1}=\frac12$, and then $V(x)_1=x_1x_2+x_2^2=x_2$, so $V$ is the transposition.
+\end{proof}
+
+\begin{remark}[the common period need not be a period]\label{rem:Dnotperiod}
+Take the construction of (b) with $B=[m]$, $m\ge3$, and any permutation $\sigma$. Two distinct parents produce every type, so $F(S)=[m]$ whenever $|S|\ge2$, and the nonempty sets in $\cR$ are $[m]$ and the singletons. By Theorem~\ref{thm:periodic} the periodic points are the vertices and the barycentre, with periods the cycle lengths of $\sigma$. For $m=7$ and $\sigma$ with cycles of lengths $3$ and $4$, $D=12$ while every period is at most $4$; with the averaging confined to the $3$-cycle, the periods are $1,2,3,4,6,12$. Both lists are recomputed by \texttt{code/periodic\_supports.py}. The program \texttt{code/independent\_checks.py} checks, in exact arithmetic, the period $12=g(7)$ of the boundary example in (b), the period $6=g(5)$ of the interior example in (c) for $m=7$, the nonlinearity $W(\frac12(e_1+e_2))_3=\frac16$, and majorization at $2000$ random rational points for both operators (\texttt{data/independent\_checks.txt}).
+\end{remark}
+
+\section{Phases and exact transport}
+
+For $S\in\cR$ call $C\subseteq S$ a \emph{split} of $S$ if $C\in\cR$ and $S\setminus C\in\cR$. Let $\cP_S$ be the partition of $S$ into classes of elements that belong to exactly the same splits, let $\Pi_S$ average a vector of $\R^m$ on each part of $\cP_S$ (and set it to zero outside $S$), and $M_S=\Pi_S(\Delta_S)$. Write $\cP=\cP_{[m]}$, $\Pi=\Pi_{[m]}$ and $M=M_{[m]}$.
+
+\begin{lemma}\label{lem:parts}
+Let $S\in\cR$ be nonempty.
+\begin{enumerate}
+\item[(a)] Every part of $\cP_S$ belongs to $\cR$. The permutation $\pi$ maps splits of $S$ onto splits of $\pi S$, and parts of $\cP_S$ onto parts of $\cP_{\pi S}$.
+\item[(b)] For $k\in\pi S$, the row $k$ of $A_S$ is supported in the part of $\cP_S$ containing $\pi^{-1}(k)$. For a part $B$, the columns of $A_S$ in $B$ have all their mass in the rows $\pi B$.
+\item[(c)] $V(v)=\pi v$ for all $v\in M_S$, and $M_S$ consists of periodic points. Every union of parts of $\cP_S$ belongs to $\cR$.
+\item[(d)] A point $y\in\operatorname{relint}\Delta_S$ is periodic if and only if $y\in M_S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A part $B$ is the intersection of $S$ with all splits containing it and all complements $S\setminus C$ of splits not containing it; these sets lie in $\cR$, and $\cR$ is closed under intersections (Proposition~\ref{prop:pi}). If $C$ is a split of $S$ then $\pi C=F(C)$ and $\pi(S\setminus C)=\pi S\setminus\pi C=F(S\setminus C)$ lie in $\cR$; the same holds for $\pi^{-1}$, which acts as $F^{-1}$ on $\cR$.
+
+(b) Let $C$ be a split and $E=S\setminus C$. If $C=\emptyset$ or $C=S$ there is nothing to prove, so assume both are nonempty. By Lemma~\ref{lem:segment}, $V=\pi$ on $[u_C,u_E]$, which contains $u_S$ and is the intersection of $\Delta_S$ with the line through $u_S$ and $u_C$. In Lemma~\ref{lem:face}(a) with $v=u_C$ this gives $G_{u_C}(t)=\pi u_C$ for $t\in I_{u_C}$, so $A_Su_C=\pi u_C$. As the rows of $A_S$ are probability vectors, row $k$ is supported in $C$ if $k\in\pi C$ and in $E$ otherwise. Intersecting over all splits gives the first claim. The rows in $\pi B$ carry total mass $|B|$, all in the columns $B$, whose total mass is $|B|$.
+
+(c) By (b), $A_Sv=\pi v$ for $v$ constant on the parts, which is a rearrangement of $v$; Lemma~\ref{lem:face}(c) gives $V(v)=\pi v$ for $v\in M_S$. By (a), $\pi M_S=M_{\pi S}$, so $V^n=\pi^n$ on $M_S$ and $\pi^D=\mathrm{id}$. For a union $U$ of parts, $u_U\in M_S$ and $V(u_U)=u_{\pi U}$, so $F(U)=\pi U$ and $F^D(U)=U$.
+
+(d) If $y$ is periodic with support $S$, each level set $C$ and the union $S\setminus C$ of the others lie in $\cR$ by Theorem~\ref{thm:periodic}(a), so $C$ is a split and $y$ is constant on parts. The converse is (c).
+\end{proof}
+
+\begin{lemma}[exact transport]\label{lem:transport}
+Let $S\in\cR$ and let $B$ be a part of $\cP_S$. Then $\sum_{k\in\pi B}V(v)_k=\sum_{i\in B}v_i$ for every $v\in\Delta_S$.
+\end{lemma}
+
+\begin{proof}
+This is the block-conservation identity of~\cite{N26}; we give the proof in the face form used below. For $B=S$ this is conservation of mass, since $\supp V(v)\subseteq F(S)=\pi S$. Let $B\neq S$. By Lemma~\ref{lem:parts}(b), $\sum_{k\in\pi B}(A_Sv)_k=\sum_{i\in B}v_i$ for all $v$. Let $O$ be the set of $v\in\operatorname{relint}\Delta_S$ with $\min_{i\in B}v_i>\max_{i\in S\setminus B}v_i$, a nonempty relatively open subset of $\Delta_S$. For $v\in O$ and $t\in I_v$, $G_v(t)\in P_{S\to\pi S}(v)$, so $\sum_{k\in\pi B}G_v(t)_k$ is at most the sum of the $|B|$ largest entries of $v$, which is $\sum_{i\in B}v_i$. This affine function of $t$ attains its maximum at the interior point $t=0$, so it is constant; at $t=1$, $G_v(1)=V(v)$. Both sides of the identity are polynomials on the affine hull of $\Delta_S$ which agree on $O$, so they agree on $\Delta_S$.
+\end{proof}
+
+\begin{proposition}[phase on a recurrent face]\label{prop:facephase}
+If $\supp x=S\in\cR$, then $\varphi_n(x)=\pi^n\Pi_Sx$ for all $n$. In particular $\varphi_n(x)=\pi^n\Pi x$ for $x$ in the open simplex.
+\end{proposition}
+
+\begin{proof}
+Let $y_0=\varphi_0(x)$. Its period divides $D$, so $V^{nD}(x)\to y_0$. Along this sequence the support stays $S$ (as $\pi^D=\mathrm{id}$), so by Lemma~\ref{lem:major}(c) the smallest positive entry of $V^{nD}(x)$ is at least that of $x$; hence $\supp y_0=S$, and $y_0\in M_S$ by Lemma~\ref{lem:parts}(d). By Lemma~\ref{lem:transport} applied $nD$ times, and $\pi^{nD}B=B$, the totals of $V^{nD}(x)$ on the parts of $\cP_S$ equal those of $x$, and so do those of $y_0$. A vector in $M_S$ is determined by these totals, so $y_0=\Pi_Sx$, and $\varphi_n(x)=V^n(y_0)=\pi^n\Pi_Sx$ by Lemma~\ref{lem:parts}(c).
+\end{proof}
+
+\begin{proposition}[the matrix $A$]\label{prop:Aclasses}
+The parts of $\cP$ are the cyclic classes of the directed graph of $A=A_{[m]}$ (edge $i\to k$ when $A_{ki}>0$), and the successor of a part $B$ is $\pi B$. Consequently $A^n\Pi x=\pi^n\Pi x$, and the cyclic classes of $A$, whose edges are given by $\sum_jp_{ij,k}>\frac12$, depend only on the zero pattern of $(p_{ij,k})$.
+\end{proposition}
+
+\begin{proof}
+Since $A$ is doubly stochastic, the uniform vector is stationary and every vertex lies in a closed strongly connected component; each component of period $d$ splits into $d$ cyclic classes with all edges going from a class to the next, and for $N$ a multiple of all periods and large enough, $A^N$ is positive on each class~\cite[Chapter~1]{Sen81}. Positive $A$-periodic vectors in $\Delta$ are exactly the positive class-constant vectors: such vectors are mapped by $A$ to class-constant vectors with values shifted along the classes, and conversely if $A^Nx=x$ with $N$ as above then~\eqref{eq:rowvar} for $A^N$ forces $x$ to be constant on each class. Positive $V$-periodic points are $A$-periodic by Lemma~\ref{lem:face}(d) applied at each phase. Conversely, if $x$ is positive and $A$-periodic, $\|A^nx\|$ is nonincreasing and returns, so each step preserves the norm, $Ax$ is a rearrangement of $x$ by Lemma~\ref{lem:major}(b), and $V(x)=Ax$ by Lemma~\ref{lem:face}(c); by induction the two orbits coincide. With Lemma~\ref{lem:parts}(d), the positive vectors constant on the parts of $\cP$ and those constant on the cyclic classes coincide. Taking a positive vector with distinct values on distinct parts (respectively classes) shows that the two partitions coincide. By Lemma~\ref{lem:parts}(b), $A$ maps the indicator of $B$ to that of $\pi B$, so the successor class is $\pi B$, and $A$ agrees with $\pi$ on class-constant vectors. The last assertion holds because $\cP$ and $\pi$ are defined from $\cR$.
+\end{proof}
+
+Proposition~\ref{prop:facephase} with $S=[m]$ is thus the interior formula $V^n(x)-A^n\Pi x\to0$ of~\cite{N26}, without the rate; on a recurrent face it describes the phase by the zero pattern alone. On transient faces the coefficients matter:
+
+\begin{remark}[a transient face]\label{rem:transient}
+On $\Delta_3$ let $B_t=t\,\sigma_{13}+(1-t)\sigma_{23}$, a mixture of two transposition matrices, and $V(x)=(1-x_3)x+x_3B_tx$, a quadratic bistochastic operator for $0\le t\le1$. For $0<t<1$ the zero pattern does not depend on $t$, $F(\{3\})=\{1,2\}$ is recurrent and $\{3\}$ is not, and $V(e_3)=(t,1-t,0)$ is a fixed point. So the limit of $e_3$ is not a function of the zero pattern.
+\end{remark}
+
+\begin{remark}[numerical check]
+For $1{,}855$ recurrent faces (all recurrent faces of the $378$ half-integral operators on $\Delta_3$, of $216$ seeded operators on $\Delta_4,\Delta_5,\Delta_6$ and of the two operators of Remark~\ref{rem:Dnotperiod}), \texttt{code/uniform\_rates.py} computes the cyclic classes of the product of the face matrices around the cycle of $S$ and the partition $\cP_S$, and checks that they agree; it also checks, coefficient by coefficient, the polynomial identity of Lemma~\ref{lem:transport} for every part. The program \texttt{code/check\_cycles.py} follows three six-coordinate examples (one interior, two with alternating or expanding boundary supports) in exact arithmetic and prints the squared distance to the predicted phase (\texttt{data/check\_cycles.txt}).
+\end{remark}
+
+\section{Uniform convergence and the order $1/n$}
+
+Recall $E_n=E_n(V)=\sup_{x\in\Delta}\|V^n(x)-\varphi_n(x)\|$.
+
+\begin{theorem}\label{thm:uniform}
+The following are equivalent.
+\begin{enumerate}
+\item[(1)] $V^{nD}\to\Pi$ uniformly on $\Delta$.
+\item[(2)] Every periodic point lies in $M$; equivalently, the periodic set equals $M$.
+\item[(3)] Every $S\in\cR$ is a union of parts of $\cP$.
+\item[(4)] $E_n\to0$.
+\end{enumerate}
+If they hold, $\varphi_n(x)=\pi^n\Pi x$ for every $x\in\Delta$. For every $V$, $x$ and $n$, $\|V^n(x)-\pi^n\Pi x\|^2=\|V^n(x)\|^2-\|\Pi x\|^2$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:parts}(c), $M$ consists of periodic points, which gives the equivalence in (2). (2)$\Rightarrow$(3): $u_S$ is periodic for $S\in\cR$. (3)$\Rightarrow$(2): a periodic point is a convex combination of the $u_C$ over its level sets $C\in\cR$, and $M$ is convex.
+
+For every $x\in\Delta$ and $n\ge0$, Lemma~\ref{lem:transport} gives $\sum_{\pi^nB}V^n(x)=\sum_Bx$ for each part $B$. Hence $\pi^n\Pi x$ is the orthogonal projection of $V^n(x)$ onto the vectors constant on the parts $\pi^nB$, and $\|V^n(x)-\pi^n\Pi x\|^2=\|V^n(x)\|^2-\|\Pi x\|^2=:f_n(x)$. Each $f_n$ is continuous, and $f_{n+1}\le f_n$ by Lemma~\ref{lem:major}(c).
+
+(2)$\Rightarrow$(1), (4) and the formula for $\varphi_n$: let $y_0=\varphi_0(x)$, so $V^{nD}(x)\to y_0$. By (2), $y_0\in M$, and its part totals are those of $x$ (pass to the limit in the transport identity at times $nD$), so $y_0=\Pi x$ and $\varphi_n(x)=\pi^n\Pi x$. Thus $f_{nD}(x)\to0$, so $f_n(x)\to0$ by monotonicity, and Dini's theorem gives uniform convergence of $f_n$ to $0$; this is (4), and (1) follows since $\|V^{nD}(x)-\Pi x\|^2=f_{nD}(x)$.
+
+(1)$\Rightarrow$(2): the uniform limit is continuous and equals $\Pi$ on the open simplex by Proposition~\ref{prop:facephase}, so it equals $\Pi$; a periodic point $z$ satisfies $V^{nD}(z)=z$, so $z=\Pi z\in M$. (4)$\Rightarrow$(2) is part~(i) of Theorem~\ref{thm:trichotomy} below, whose proof uses only Proposition~\ref{prop:facephase}.
+\end{proof}
+
+For a part $B$ of $\cP$ let $b=|B|$, let $\ell_B$ be the length of its $\pi$-cycle, and define $W_B:\Delta_B\to\Delta_{\pi B}$ by $W_B(y)_k=\sum_{i,j\in B}p_{ij,k}y_iy_j$, $k\in\pi B$. Since $B\in\cR$ (Lemma~\ref{lem:parts}(a)), $\supp V(v)\subseteq F(B)=\pi B$ for $v\in\Delta_B$, so $W_B$ is the restriction of $V$ to $\Delta_B$; hence $W_B(y)\prec y$, and $W_B(u_B)=u_{\pi B}$ by Lemma~\ref{lem:supp}(c). For $j\notin B$ let $K_j$ be the $\pi B\times B$ matrix $(K_j)_{ki}=2p_{ij,k}$.
+
+\begin{lemma}[decomposition]\label{lem:decomp}
+Each $K_j$ is doubly stochastic. If $x\in\Delta$, $s=\sum_{i\in B}x_i\in(0,1)$, $y=x_B/s$ and $y'=V(x)_{\pi B}/s$, then
+\[
+ y'=s\,W_B(y)+(1-s)\,Ky,\qquad K=\sum_{j\notin B}\frac{x_j}{1-s}K_j .
+\]
+If $s=1$, then $y'=W_B(y)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:transport}, $\sum_{k\in\pi B}V(v)_k$ equals $\sum_{i\in B}v_i$ for all $v\in\Delta$. Evaluating this polynomial identity at $e_i$ and $\frac12(e_i+e_j)$ gives $p_{ij,k}=0$ for $i,j\notin B$, $k\in\pi B$, and $\sum_{k\in\pi B}p_{ij,k}=1$ for $i,j\in B$; at $\lambda e_i+(1-\lambda)e_j$ with $i\in B$, $j\notin B$ it gives $\lambda^2+2\lambda(1-\lambda)\sum_{k\in\pi B}p_{ij,k}=\lambda$, so the columns of $K_j$ sum to one. For the rows, take $x=s\,u_B+(1-s)e_j$ with $\frac b{b+1}\le s<1$, whose largest entry is $s/b$. By Lemma~\ref{lem:major}(c) the $b$ entries of $V(x)$ on $\pi B$, which sum to $s$, are at most $s/b$, so all equal $s/b$. Since $V(x)_{\pi B}=s^2W_B(u_B)+s(1-s)K_ju_B$ and $W_B(u_B)=u_{\pi B}$ (here we use $B\in\cR$, Lemma~\ref{lem:parts}(a)), we get $K_ju_B=u_{\pi B}$. Finally $V(x)_{\pi B}=s^2W_B(y)+\sum_{j\notin B}2x_j\sum_{i\in B}p_{ij,\cdot}\,x_i=s^2W_B(y)+s\sum_{j\notin B}x_jK_jy$.
+\end{proof}
+
+Assume (2) for the rest of this section. Then the error of $x$ at time $n$ is $\big(\sum_Bs_B^2\|y_{B,n}-u_{\pi^nB}\|^2\big)^{1/2}$, where $s_B=\sum_{i\in B}x_i$ is constant in time and $y_{B,n}$ is the normalized vector of $V^n(x)$ on $\pi^nB$; parts of size one contribute nothing.
+
+\begin{proposition}\label{prop:key}
+Assume (2). There are an integer $q\ge1$ and $c\in(0,1)$, depending on $V$, with the following property. Let $B$ be a part with $b\ge2$, $B_j=\pi^jB$, $u_j=u_{B_j}$, $W_j=W_{B_j}$, $s\in(0,1]$, $y_0\in\Delta_B$, and let $K^{(j)}$ be arbitrary doubly stochastic $B_{j+1}\times B_j$ matrices. If $y_{j+1}=sW_j(y_j)+(1-s)K^{(j)}y_j$, then $\|y_{j+1}-u_{j+1}\|\le\|y_j-u_j\|$ for all $j$ and
+\begin{equation}\label{eq:key}
+ \|y_q-u_q\|^2\le(1-cs)\,\|y_0-u_0\|^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $a_j=W_j(y_j)$ and $k_j=K^{(j)}y_j$. Both $\|a_j-u_{j+1}\|$ and $\|k_j-u_{j+1}\|$ are at most $\|y_j-u_j\|$ (Lemma~\ref{lem:major}), which gives monotonicity by convexity. The identity $\|sa+(1-s)k\|^2=s\|a\|^2+(1-s)\|k\|^2-s(1-s)\|a-k\|^2$ and $y_{j+1}-a_j=(1-s)(k_j-a_j)$ give
+\[
+ \|y_j\|^2-\|y_{j+1}\|^2\ge s\big(\|y_j\|^2-\|a_j\|^2+\|y_{j+1}-a_j\|^2\big),
+\]
+because $\|k_j\|\le\|y_j\|$ and $s(1-s)\|a_j-k_j\|^2\ge s\|y_{j+1}-a_j\|^2$. Note $\|y\|^2-\|y'\|^2=\|y-u\|^2-\|y'-u'\|^2$ for probability vectors on sets of equal size.
+
+Put $r=\|y_0-u_0\|>0$, $z_j=(y_j-u_j)/r$ (so $\|z_j\|\le1$) and $H_j(r,z)=A_jz+rB(z,z)|_{B_{j+1}}$, where $A_j=A_{B_j}$; for $r>0$, $H_j(r,z)=(W_j(u_j+rz)-u_{j+1})/r$ when $u_j+rz\in\Delta_{B_j}$. Summing the inequality above over $j<q$ and dividing by $r^2$,
+\begin{equation}\label{eq:loss}
+ 1-\|z_q\|^2\ge s\sum_{j<q}\Big(\|z_j\|^2-\|H_j(r,z_j)\|^2+\|H_j(r,z_j)-z_{j+1}\|^2\Big),
+\end{equation}
+with all summands nonnegative. Let $q=\max_B\ell_B\,|B|!$. Suppose that no $c>0$ works for this $q$. Then for every $N$ there are data with $1-\|z_q\|^2<s/N$, hence with the sum in~\eqref{eq:loss} less than $1/N$, and we may take the starting part $B$ to be the same for all $N$. Passing to a subsequence, $r\to r^*\in[0,1]$ and $z_j\to z_j^*$ for $j\le q$, with $\|z_0^*\|=1$, $z^*_{j+1}=H_j(r^*,z_j^*)$ and $\|z^*_{j+1}\|=\|z_j^*\|$ for all $j<q$.
+
+If $r^*>0$, then $y_j^*=u_j+r^*z_j^*\in\Delta_{B_j}$ satisfies $y^*_{j+1}=W_j(y^*_j)=V(y^*_j)$ with equal norms, so by Lemma~\ref{lem:major}(c) each $y^*_j$ is a rearrangement of $y^*_0\neq u_0$. If $r^*=0$, then $z^*_{j+1}=A_jz^*_j$ with equal norms, so by Lemma~\ref{lem:major}(b) each $z_j^*$ is a rearrangement of $z^*_0\ne0$. In both cases there are at most $\ell_B\cdot b!\le q$ possible pairs ($j\bmod\ell_B$, vector), so two of the $q+1$ indices $j_1<j_2$ have $j_1\equiv j_2\pmod{\ell_B}$ and the same vector. In the first case $y^*_{j_1}$ is a periodic point of $V$ supported in the part $B_{j_1}$ and not equal to $u_{j_1}$, hence not in $M$. In the second case choose $\varepsilon>0$ so small that $v_j=u_j+\varepsilon z^*_j\in\operatorname{relint}\Delta_{B_j}$ for $j\le j_2$; then $A_jv_j=v_{j+1}$ is a rearrangement of $v_j$, so $V(v_j)=v_{j+1}$ by Lemma~\ref{lem:face}(c), and $v_{j_1}$ is periodic, supported in $B_{j_1}$ and not constant there. Both contradict (2). Finally $q$ and $c$ may be taken common to the finitely many parts, and enlarging $q$ preserves~\eqref{eq:key} by monotonicity.
+\end{proof}
+
+\begin{theorem}\label{thm:onen}
+Assume (2). Then $E_n\le C_V/n$ for $n\ge1$, with $C_V$ depending on $V$. If $\cR=\{\emptyset,[m]\}$, then $E_n\le(1-c)^{\lfloor n/q\rfloor/2}$. The condition $\cR=\{\emptyset,[m]\}$ holds if and only if $F^n(\{i\})=[m]$ for every $i$ and some $n$, and then $n=(m-1)^2+1$ suffices.
+\end{theorem}
+
+\begin{proof}
+Let $B$ be a part of size $b\ge2$ and mass $s>0$. Lemma~\ref{lem:decomp} puts its normalized vectors in the setting of Proposition~\ref{prop:key}, so $s\|y_{B,n}-u\|\le s(1-cs)^{\lfloor n/q\rfloor/2}\le s\,e^{-cs\lfloor n/q\rfloor/2}\le\frac{2}{ec\lfloor n/q\rfloor}$, using $\|y_0-u\|\le1$ and $\sup_{s\ge0}se^{-\alpha s}=1/(e\alpha)$. Summing over at most $m$ parts gives $E_n\le\frac{2\sqrt m}{ec\lfloor n/q\rfloor}$ for $n\ge q$, and $E_n\le\sqrt2$ always. If $\cR=\{\emptyset,[m]\}$, then by (3) $\cP=\{[m]\}$, the only part has $s=1$, and~\eqref{eq:key} gives the geometric bound. If every singleton reaches $[m]$, every nonempty set does by monotonicity, so $[m]$ is the only nonempty recurrent set; conversely the $F$-orbit of $\{i\}$ ends in a nonempty recurrent set. The bound on $n$ is Theorem~\ref{thm:algorithm}(b) below with $B=[m]$.
+\end{proof}
+
+The order $1/n$ is attained. On $\Delta_3$ let $s=x_1+x_2$, $\tau$ the transposition of the first two coordinates, and
+\begin{equation}\label{eq:sharp}
+ V(x)=\Big(1-\frac s2\Big)x+\frac s2\,\tau x .
+\end{equation}
+This is quadratic (as $1=\sum_ix_i$) and bistochastic. Here $V(x)_3=x_3$, $s$ is invariant and $x_1-x_2$ is multiplied by $1-s$ at each step; $F(\{1\})=F(\{2\})=\{1,2\}$, so $\cP=\{\{1,2\},\{3\}\}$, (3) holds, and $\varphi_n(x)=\Pi x$. The error is $s(1-s)^n|z_0|/\sqrt2$ with $z_0=(x_1-x_2)/s\in[-1,1]$, so
+\[
+ E_n=\frac1{\sqrt2}\max_{0\le s\le1}s(1-s)^n=\frac{n^n}{\sqrt2\,(n+1)^{n+1}},\qquad\lim_{n\to\infty}nE_n=\frac1{e\sqrt2},
+\]
+with the maximum at $x=(\frac1{n+1},0,\frac n{n+1})$. Every fixed $x$ converges geometrically, while the supremum decays only like $1/n$.
+
+\begin{remark}[numerical check]
+\texttt{code/independent\_checks.py} evaluates the error of~\eqref{eq:sharp} exactly at $x=(\frac1{n+1},0,\frac n{n+1})$ and on the boundary grid $s\in\{k/400\}$ for $n=1,2,5,20,80$, and confirms the formula and that no grid point exceeds it (\texttt{data/independent\_checks.txt}).
+\end{remark}
+
+\section{The trichotomy}
+
+Assume (2). For distinct parts $B,C$ with $|B|\ge2$ let $L_{B,C}$ be the $\pi B\times B$ matrix
+\[
+ L_{B,C}(k,i)=\frac2{|C|}\sum_{j\in C}p_{ij,k}=\frac1{|C|}\sum_{j\in C}(K_j)_{ki},
+\]
+the matrix $K$ of Lemma~\ref{lem:decomp} when the mass outside $B$ is uniform on $C$; it is doubly stochastic. Let $T=\lcm(\ell_B,\ell_C)$ and define the \emph{return product}
+\[
+ \Lambda_{B,C}=L_{\pi^{T-1}B,\pi^{T-1}C}\cdots L_{\pi B,\pi C}\,L_{B,C},
+\]
+a doubly stochastic $B\times B$ matrix. A nonnegative square matrix is primitive if some power is entrywise positive.
+
+\begin{lemma}\label{lem:rotation}
+\begin{enumerate}
+\item[(a)] $\Lambda_{\pi^jB,\pi^jC}$ is primitive if and only if $\Lambda_{B,C}$ is.
+\item[(b)] A primitive doubly stochastic matrix $\Lambda$ satisfies $\|\Lambda^Nw\|\le\rho\|w\|$ for some $N$, $\rho<1$ and all $w$ with $\sum w_i=0$.
+\item[(c)] A doubly stochastic matrix that is not primitive has a positive periodic vector in the simplex that is not uniform.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Writing $L_i=L_{\pi^iB,\pi^iC}$ (indices mod $T$), $\Lambda_{B,C}=XY$ and $\Lambda_{\pi^jB,\pi^jC}=YX$ with $X=L_{T-1}\cdots L_j$, $Y=L_{j-1}\cdots L_0$. If $(XY)^k>0$, then $(YX)^{k+1}=Y(XY)^kX>0$, since doubly stochastic matrices have no zero row or column; the converse is symmetric. (b) If $\Lambda^N>0$, equality in~\eqref{eq:rowvar} for $\Lambda^N$ forces $w$ to be constant, hence zero; $\Lambda^N$ preserves the mean-zero subspace, and compactness of its unit sphere gives $\rho<1$. (c) The uniform vector is stationary, so the graph is a disjoint union of closed strongly connected components, and $\Lambda$ is block diagonal over them. If there are at least two, vectors constant on each component are fixed; take unequal positive constants. If there is one component, it has period $d\ge2$, and vectors constant on the $d$ cyclic classes are permuted cyclically; take distinct positive values. Normalize.
+\end{proof}
+
+\begin{theorem}\label{thm:trichotomy}
+Let $V$ be a quadratic bistochastic operator on $\Delta_m$.
+\begin{enumerate}
+\item[(i)] If (2) fails, then $E_n\ge\max\{\|v-\Pi v\|:v\text{ periodic}\}>0$ for every $n$, even with the supremum taken only over the open simplex.
+\item[(ii)] If (2) holds and $\Lambda_{B,C}$ is primitive for every ordered pair of distinct parts with $|B|\ge2$, then $E_n\le C_0\theta^n$ for some $C_0<\infty$ and $\theta<1$.
+\item[(iii)] If (2) holds and some $\Lambda_{B,C}$ is not primitive, then $c_1/n\le E_n\le c_2/n$ for $n\ge1$, with $c_1,c_2>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $v$ be periodic with $v\ne\Pi v$, and fix $n$. For positive $x\to v$, $\varphi_n(x)=\pi^n\Pi x\to\pi^n\Pi v$ by Proposition~\ref{prop:facephase}, while $V^n(x)\to V^n(v)=\pi^nv$ by Theorem~\ref{thm:periodic}(b). So $E_n\ge\|\pi^nv-\pi^n\Pi v\|=\|v-\Pi v\|$.
+
+(iii), upper bound: Theorem~\ref{thm:onen}. Lower bound: let $\Lambda_{B,C}$ be non-primitive and, by Lemma~\ref{lem:rotation}(c), let $y_0\in\Delta_B$ be positive, nonuniform, with $\Lambda_{B,C}^py_0=y_0$ for some $p\ge1$; put $r=\|y_0-u_B\|\in(0,1)$. Let $\tilde y_{j+1}=L_{\pi^jB,\pi^jC}\tilde y_j$, $\tilde y_0=y_0$. The deviations $\|\tilde y_j-u_{\pi^jB}\|$ are nonincreasing and return to $r$ at $j=pT$, so they all equal $r$. Given $n\ge1$, let $s=r/(2\sqrt2\,n)$ and let $x$ have mass $s$ on $B$ with normalized vector $y_0$ and mass $1-s$ uniformly on $C$. By Lemma~\ref{lem:decomp} applied to the part $C$, its normalized vector stays uniform (as $W_C(u_C)=u_{\pi C}$ and $Ku_C=u_{\pi C}$), the other parts carry no mass, and therefore the matrix $K$ acting on $B$ at step $j$ is exactly $L_{\pi^jB,\pi^jC}$. So $y_{j+1}-\tilde y_{j+1}=L_{\pi^jB,\pi^jC}(y_j-\tilde y_j)+s\big(W_j(y_j)-L_{\pi^jB,\pi^jC}y_j\big)$ and $\|y_n-\tilde y_n\|\le\sqrt2\,ns=r/2$. Hence $\|y_n-u\|\ge r/2$ and the error of $x$ at time $n$ is at least $sr/2=r^2/(4\sqrt2\,n)$.
+
+(ii) If $\cP$ has one part, then by (3) $\cR=\{\emptyset,[m]\}$, and Theorem~\ref{thm:onen} gives the geometric bound; parts of size one contribute nothing. Let $N\ge2$ be the number of parts. By Lemma~\ref{lem:rotation}(b), choose $q$ divisible by all $\ell_B$ and all return times $T$, at least the $q$ of Proposition~\ref{prop:key}, and so large that for every ordered pair $(B,C)$ (every pair $(\pi^jB,\pi^jC)$ is itself such a pair) the $q$-step product $L_{\pi^{q-1}B,\pi^{q-1}C}\cdots L_{B,C}=\Lambda_{B,C}^{q/T}$ has norm at most $\rho<1$ on mean-zero vectors. Let $a=(1-\rho)(N-1)^{-q}$.
+
+Fix a part $B$, $b\ge2$, with mass $s<1$, and let $\theta_C=s_C/(1-s)$ for the other parts $C$; these weights are constant in time. At time $t$ let $\bar L_t=\sum_C\theta_C\,L_{\pi^tB,\pi^tC}$. Expanding the product $\bar L_{t+q-1}\cdots\bar L_t$ gives a combination with nonnegative coefficients summing to one of products of doubly stochastic matrices; the term that selects the same $C$ at every step is $\theta_C^q$ times a $q$-step pure product. Choosing $C$ with $\theta_C\ge1/(N-1)$, the mixture product has norm at most $1-\theta_C^q(1-\rho)\le1-a$ on mean-zero vectors.
+
+With $x^{(t)}=V^t(x)$, the actual matrix at time $t$ and the mixture are
+\[
+ K=\sum_{j\notin\pi^tB}\frac{x^{(t)}_j}{1-s}K_j,\qquad \bar L_t=\sum_C\sum_{j\in\pi^tC}\frac{s_C/|C|}{1-s}K_j .
+\]
+Since $\|K_j\|\le1$, $\|K-\bar L_t\|\le\frac{1}{1-s}\sum_j|x^{(t)}_j-(\pi^t\Pi x)_j|\le\frac{\sqrt m}{1-s}E_t$. Choose $\varepsilon>0$ and $s_0\in(0,\frac12]$ with $q(2s_0+\varepsilon)\le a/2$. By Theorem~\ref{thm:onen} there is $t_0$ with $\|K-\bar L_t\|\le\varepsilon$ for $t\ge t_0$, all inputs and all $s\le s_0$. For $w_t=y_t-u_t$, where $y_t$ is the normalized vector on $\pi^tB$ and $u_t=u_{\pi^tB}$,
+\[
+ w_{t+1}-\bar L_tw_t=s\big(W_{\pi^tB}(y_t)-u_{t+1}\big)-sKw_t+(K-\bar L_t)w_t,
+\]
+which has norm at most $(2s+\varepsilon)\|w_t\|$. Telescoping over $q$ steps from any $t\ge t_0$, using that products of the $\bar L$ have norm at most one on mean-zero vectors and that $\|w_t\|$ is nonincreasing, $\|w_{t+q}\|\le(1-a+q(2s+\varepsilon))\|w_t\|\le(1-\frac a2)\|w_t\|$ for $s\le s_0$. For $s\ge s_0$ (including $s=1$),~\eqref{eq:key} gives $\|w_{t+q}\|\le(1-cs_0)^{1/2}\|w_t\|$. With $\kappa=\max(1-\frac a2,(1-cs_0)^{1/2})<1$ we get $E_n\le\sqrt m\,\kappa^{\lfloor(n-t_0)/q\rfloor}$ for $n\ge t_0$.
+\end{proof}
+
+\begin{remark}[the constant in~\eqref{eq:key} for small mass]\label{rem:smallmass}
+The linear dependence on $s$ in~\eqref{eq:key} can also be derived from the case $s=1$ by a perturbation estimate. Suppose the pure maps satisfy $\|y_q-u\|\le\lambda\|y_0-u\|$ with $\lambda<1$ (the case $s=1$ of~\eqref{eq:key}). Each $W_j$ is $2\sqrt b$-Lipschitz in $\ell^2$, since $W(y)-W(y')=B(y-y',y+y')$ and $\|B(a,a')\|_1\le\|a\|_1\|a'\|_1$. Let $H$ be the normalized loss $1-\|z_q\|^2$ of a mixed trajectory. By the inequality preceding~\eqref{eq:loss}, the deviations $e_j=y_{j+1}-W_j(y_j)$ satisfy $\sum_j\|e_j\|^2\le r^2H/s$. Propagating them through the pure maps and applying the Cauchy--Schwarz inequality gives $\sqrt{1-H}\le\lambda+\mathcal M\sqrt{H/s}$ with $\mathcal M^2=\sum_{j<q}(2\sqrt b)^{2j}$, which forces $H\ge s(1-\lambda)^2/(4\mathcal M^2)$; so $c=(1-\lambda)^2/(4\mathcal M^2)$ is admissible.
+\end{remark}
+
+\section{Deciding the class}
+
+\begin{theorem}\label{thm:algorithm}
+Given the coefficients $p_{ij,k}$ (exact rationals) of a quadratic bistochastic operator, the following procedure decides which case of Theorem~\ref{thm:trichotomy} occurs, using $O(m^3)$ arithmetic operations on the coefficients and $O(m^6)$ Boolean operations.
+\begin{enumerate}
+\item[(a)] Form the graph $i\to k$ if $\sum_jp_{ij,k}>\frac12$. Its cyclic classes are the parts of $\cP$, and the successor map is $\pi$ on parts (Proposition~\ref{prop:Aclasses}).
+\item[(b)] For each part $B$ with $b\ge2$ and each $i\in B$, apply $G=F^{\ell_B}$ to $\{i\}$ exactly $(b-1)^2+1$ times. Condition (2) holds if and only if every result equals $B$.
+\item[(c)] If (2) holds, compute for one ordered pair $(B,C)$ in each $\pi$-orbit of ordered pairs of distinct parts with $|B|\ge2$ the zero pattern of $\Lambda_{B,C}$ by Boolean matrix products, and test primitivity by checking whether its $((b-1)^2+1)$-st Boolean power is positive~\cite{Wie50,Sch02}.
+\end{enumerate}
+In particular the case is determined by the zero pattern of the coefficients.
+\end{theorem}
+
+\begin{proof}
+(b) Suppose (3) fails: some $S\in\cR$ meets a part $B$ in a nonempty proper subset. Then $T=S\cap B\in\cR$ (Lemma~\ref{lem:parts}(a), Proposition~\ref{prop:pi}). If $F^LT=T$, then $T\subseteq\pi^LB$, so $\ell_B\mid L$ and $T$ is $G$-periodic; for $i\in T$ the sets $G^n(\{i\})\subseteq G^n(T)$ have size at most $|T|<b$, so $\{i\}$ never reaches $B$. Conversely, if some $\{i\}\subseteq B$ never reaches $B$ under $G$ (note $G(B)=B$ and $G$ is monotone), its $G$-orbit ends in a cycle of nonempty proper subsets of $B$; these are $F$-periodic, so they lie in $\cR$ and violate (3). If every singleton reaches $B$, consider $Q=W_{\pi^{\ell_B-1}B}\circ\dots\circ W_B$, the restriction to $\Delta_B$ of a homogeneous polynomial map of degree $2^{\ell_B}$ with nonnegative coefficients, i.e.\ $Q(y)=\mathcal Ay^{2^{\ell_B}}$ for a nonnegative tensor $\mathcal A$ of order $2^{\ell_B}+1$ and dimension $b$. By Lemma~\ref{lem:supp}(a), $\supp Q(y)=G(\supp y)$ for $y\ge0$, and the map $T_{\mathcal A}(y)=(\mathcal Ay^{2^{\ell_B}})^{[1/2^{\ell_B}]}$ (entrywise root) has the same support. Hence $T_{\mathcal A}^n(y)>0$ for all nonzero $y\ge0$ and large $n$; that is, $\mathcal A$ is primitive in the sense of~\cite[Definition~2.4]{YHY14}, and by~\cite[Theorem~1.2]{YHY14} its primitive degree is at most $(b-1)^2+1$, i.e.\ $G^{(b-1)^2+1}(\{i\})=B$ for all $i$. Each $F$ uses only the zero pattern, and by (3)$\Leftrightarrow$(2) the test is exact. The same argument with $B=[m]$ gives the last statement of Theorem~\ref{thm:onen}.
+
+(c) By Lemma~\ref{lem:rotation}(a) one pair per $\pi$-orbit suffices, and primitivity of a nonnegative $b\times b$ matrix is equivalent to positivity of its $((b-1)^2+1)$-st power~\cite{Wie50,Sch02}. The zero pattern of $L_{B,C}$ is that of $\sum_{j\in C}p_{ij,k}$.
+
+Operation count. Step (a) uses $O(m^3)$ additions and comparisons and a linear-time graph search. In (b), the parts in the $\pi$-orbit of $B$ are disjoint of size $b$, so $\ell_B\le m/b$, and the number of applications of $F$ is at most $\sum_Bb\,\ell_B((b-1)^2+1)\le m\sum_Bb^2\le m^3$; each application is a union of $O(m^2)$ precomputed $m$-bit masks. In (c), $T\le\ell_B\ell_C\le m^2/(b|C|)$, so the products cost $O(\sum_{B,C}Tb^3)=O(m^5)$, and Wielandt's test costs $O(b^3\log b)$ per pair.
+\end{proof}
+
+\begin{remark}[the return product is needed]\label{rem:seven}
+Primitivity of the individual matrices $L_{B,C}$ is neither necessary nor sufficient. On $\Delta_7$ let $B=\{1,2,3\}$ and $C=\{4,5,6\}$ exchange places and let $7$ be fixed. A pair of parents both of types $1,\dots,6$ produces, after a parent is picked uniformly, a uniformly chosen type of the successor of that parent's part; if one parent is $7$, the offspring is $7$ with probability $\frac12$, and otherwise the other parent's type is sent through a $3\times3$ doubly stochastic channel into the successor part; two parents $7$ give $7$. On the part of mass $s$ this gives the update $y'=(1-x_7)u+x_7K^\top y$ in the row convention for the channel $K$, so the operator is bistochastic. All $L$ between $B$ and $C$ are uniform, and the return product of $(B,\{7\})$ is the product of the two channels. With channel rows $(0,1,0),(\frac12,0,\frac12),(\frac12,0,\frac12)$ in one phase and its transpose in the other, both channels are primitive but the product has the invariant singleton $\{1\}$, so $E_n$ is of order $1/n$. With the channel averaging the first two types in one phase and the last two in the other, both channels are reducible and the product is primitive, so $E_n$ decays geometrically. In both operators (2) holds, since a single type already produces its whole successor part. \texttt{code/uniform\_rates.py} builds both operators exactly and confirms the two classes. The same program builds an operator on $\Delta_4$ in which types $1,2,3$ form a part with uniform pure updates and the encounter with type $4$ mixes a cyclic rotation with weight $\eta$ and averaging with weight $1-\eta$, and checks the exact identity $\|y_n-u\|^2=\frac23(\eta(1-s))^{2n}$ at $x=(s,0,0,1-s)$; at $\eta=1$ the class is $1/n$ and at $\eta=\frac12$ geometric.
+\end{remark}
+
+\begin{remark}[numerical check]
+\texttt{code/uniform\_rates.py} runs the procedure of Theorem~\ref{thm:algorithm} and, independently, decides (3) by listing all recurrent subsets, on the $378$ half-integral operators on $\Delta_3$ and on $72$ seeded operators on each of $\Delta_4,\Delta_5,\Delta_6$; the two decisions of uniform convergence agree in all cases. The classes found are $108$ geometric, $6$ of order $1/n$ and $264$ bounded below on $\Delta_3$, and $(47,0,25)$, $(41,2,29)$, $(48,4,20)$ on $\Delta_4,\Delta_5,\Delta_6$ (\texttt{data/uniform\_rates.txt}).
+\end{remark}
+
+\section{Three coordinates}
+
+\begin{proposition}\label{prop:three}
+Let $V$ be a quadratic bistochastic operator on $\Delta_3$ in case (iii) of Theorem~\ref{thm:trichotomy}. Then, after relabelling, $\cP=\{\{1,2\},\{3\}\}$, and with $z=y_1-y_2$ for $y\in\Delta_{\{1,2\}}$ the pure pair map is $z\mapsto h(z)=az+bz^2$ with $|a|+|b|\le1$, while $L_{\{1,2\},\{3\}}$ is the identity ($k=1$) or the transposition ($k=-1$). Let $W_0$ be the principal branch of the Lambert function. If $k=1$, then $\lambda=1-a>0$, $d=|b|/\lambda<1$, and
+\[
+ \lim_{n\to\infty}nE_n=\frac{W_0\big(d/(e(1-d))\big)}{\sqrt2\,\lambda d}\ (d>0),\qquad\lim_{n\to\infty}nE_n=\frac1{\sqrt2\,e\lambda}\ (d=0).
+\]
+If $k=-1$, then $1+a>0$ and $\lim_{n\to\infty}nE_n=1/(\sqrt2\,e(1+a))$.
+\end{proposition}
+
+\begin{proof}
+A single part, or three singletons, give no pairs with $|B|\ge2$, hence case (ii); so $\cP$ has parts of sizes two and one, both fixed by $\pi$. Write $B=\{1,2\}$. As $W_B(u_B)=u_B$, the difference $W_B(y)_1-W_B(y)_2$ is a quadratic polynomial in $z$ vanishing at $0$, i.e.\ $h(z)=az+bz^2$, and $W_B(y)\prec y$ means $|h(z)|\le|z|$, which at $z=\pm1$ gives $|a\pm b|\le1$. Here $\Lambda_{B,\{3\}}=L_{B,\{3\}}$ is a $2\times2$ doubly stochastic matrix, not primitive, hence $I$ or the transposition, and $K=L_{B,\{3\}}$ in Lemma~\ref{lem:decomp}. So, with $s=x_1+x_2$,
+\[
+ z_{n+1}=(1-s)kz_n+s\,h(z_n),\qquad E_n=\frac1{\sqrt2}\sup_{0\le s\le1,\ |z_0|\le1}s|z_n| ,
+\]
+every pair $(s,z_0)$ being realized by $x=(s(1+z_0)/2,s(1-z_0)/2,1-s)$. If $k=1$ and $\lambda=0$, then $h(z)=z$ and $\Delta_B$ consists of fixed points; if $k=1$ and $|b|=\lambda>0$, then $h(\sigma)=\sigma$ for $\sigma=\operatorname{sgn}b$, so $e_1$ or $e_2$ is fixed; if $k=-1$ and $a=-1$, then $b=0$ and $e_1\leftrightarrow e_2$. Each contradicts (2).
+
+By~\eqref{eq:key}, $z_n^2\le(1-cs)^{\lfloor n/q\rfloor}$, so with $\tau=ns$, $\tau|z_n|\le\tau e^{c/2}e^{-c\tau/(2q)}$. Given $\epsilon>0$ there are $0<\tau_0<\tau_1$ with $\tau|z_n|<\epsilon$ whenever $\tau\notin[\tau_0,\tau_1]$, uniformly in $n$ and $z_0$.
+
+Let $k=1$. The recursion is the Euler scheme with step $s$ for $\zeta'=f(\zeta)=-\lambda\zeta+b\zeta^2$. Since $f(1)\le0\le f(-1)$, solutions starting in $[-1,1]$ stay there, and $f$, $f'$ are bounded on $[-1,1]$; the iterates also stay in $[-1,1]$. The standard estimate for Euler's method gives $|z_n-\zeta(ns)|\le C(\tau_1)s$ for $ns\le\tau_1$, uniformly in $z_0$. With $\Phi=\sup_{\tau\ge0,|z_0|\le1}\tau|\zeta(\tau)|$ this gives $\sqrt2\,nE_n\le\max\big(\epsilon,\Phi+\tau_1^2C(\tau_1)/n\big)$, so $\limsup\sqrt2\,nE_n\le\Phi$; testing $s=\tau/n$ at a maximizing pair shows $\liminf\sqrt2\,nE_n\ge\Phi$. Solving the Bernoulli equation, $\zeta(\tau)=z_0e^{-\lambda\tau}/\big(1-\frac b\lambda z_0(1-e^{-\lambda\tau})\big)$. Its absolute value increases with $|z_0|$ and is largest for $z_0=\operatorname{sgn}b$ (either sign if $b=0$), where it equals $1/((1-d)e^{\lambda\tau}+d)$. The function $\tau/((1-d)e^{\lambda\tau}+d)$ has a unique critical point on $(0,\infty)$, given by $(\lambda\tau-1)e^{\lambda\tau}=d/(1-d)$, i.e.\ $\lambda\tau=1+W_0(d/(e(1-d)))$, where its value is $(\lambda\tau-1)/(\lambda d)$ for $d>0$ and $1/(e\lambda)$ for $d=0$.
+
+Let $k=-1$ and $w_j=(-1)^jz_j$. Then $w_{j+1}=w_j-s(1+a)w_j+(-1)^{j+1}sbw_j^2$, and since $w_{j+1}-w_j=O(s)$, two steps give $w_{j+2}=w_j-2s(1+a)w_j+O(s^2)$ uniformly for $|w_j|\le1$: the quadratic terms cancel to first order. This is the Euler scheme with step $2s$ for $\omega'=-(1+a)\omega$, and an odd final step changes $w$ by $O(s)$. As before $\sqrt2\,nE_n\to\sup\tau|z_0|e^{-(1+a)\tau}=1/(e(1+a))$.
+\end{proof}
+
+For $a=\frac14$, $b=\frac12$ both values of $k$ occur: give the pure pair the offspring probabilities $\frac{1+a+b}2,\frac{1-b}2,\frac{1-a+b}2$ of type $1$ for the parents $11,12,22$, let a parent $3$ with a parent $i\in\{1,2\}$ produce $3$ with probability $\frac12$ and otherwise the image of $i$ under the identity or the transposition, and let $33$ produce $3$. The operator fixes $x_3$ and acts on $(x_1,x_2)$ by a doubly stochastic $2\times2$ matrix depending on $x$, so it is bistochastic. The limits are $\sqrt2\,W_0(2/e)\approx0.6548593871$ for $k=1$ and $\frac{2\sqrt2}{5e}\approx0.2081040380$ for $k=-1$.
+
+\begin{remark}[numerical check]
+\texttt{code/three\_types.py} iterates the scalar recursion of these two operators at $s=\tau^*/n$, with $\tau^*$ the maximizer above, for $n$ up to $262{,}145$: $n$ times the error is $0.6548593536$ and $0.2081038033$ at the largest $n$, against the limits $0.6548593871$ and $0.2081040380$ (\texttt{data/three\_types.txt}). The program \texttt{code/census\_three.py} enumerates all $46{,}656$ stochastic coefficient arrays on $\Delta_3$ with entries in $\{0,\frac12,1\}$, finds $378$ bistochastic ones by exact edge tests, and classifies them by following orbits on the grid of denominator six: $108$ geometric, $6$ of order $1/n$ and $264$ bounded below, in agreement with the procedure of Theorem~\ref{thm:algorithm}. By~\cite[Theorem~9]{GMR11}, extreme points of the set of bistochastic operators have $p_{ii,k}\in\{0,1\}$ and $p_{ij,k}\in\{0,\frac12,1\}$, so this family contains all extreme bistochastic operators on $\Delta_3$. The six operators of order $1/n$ all have $a=b=0$, three with $k=1$ and three with $k=-1$, so $\lim nE_n=1/(e\sqrt2)$ for each of them, as for~\eqref{eq:sharp}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The constant in the $1/n$ law.} In case (iii) of Theorem~\ref{thm:trichotomy}, does $nE_n$ converge for every $m$, and to a variational expression generalizing Proposition~\ref{prop:three}? For $m>3$ the argument of Proposition~\ref{prop:three} breaks down at the passage to the scaling limit. For $m=3$ the complement of the slow part is a single coordinate, so the external matrix $K$ is a constant and the slow variable obeys an autonomous recursion that converges to an ordinary differential equation. In general $K$ depends on the state outside the slow part. That state converges only at rate $O(1/n)$ in the worst case, and several parts may be slow simultaneously, so the Euler limit is a coupled non-autonomous system whose maximization we have not identified.
+
+\item \emph{Effective constants in~\eqref{eq:key}.} Can $q$ be bounded by a polynomial in $m$, and $c$ from below by a power of the smallest positive coefficient? Proposition~\ref{prop:key} is proved by compactness, which gives no rate. By Remark~\ref{rem:smallmass} it suffices to bound $q$ and the contraction $\lambda$ of the pure maps ($s=1$); note that $\mathcal M$ grows like $(2\sqrt b)^q$, so even polynomial $q$ gives $c$ exponentially small in $q$. The horizon $q=\ell_B\,b!$ comes from a pigeonhole argument over rearrangements. A quantitative version needs a stability statement saying that an orbit losing little norm over $q$ steps is close to a periodic orbit supported in one part. We do not have one.
+
+\item \emph{Rates near the boundary when (2) fails.} If (2) fails, $E_n$ does not tend to zero, but each input converges geometrically~\cite{N26}, with a rate depending on $\delta=m\min_ix_i$. What is the best $\theta(\delta)$ with $\sup\{\|V^n(x)-\varphi_n(x)\|:m\min_ix_i\ge\delta\}\le C\theta(\delta)^n$? Is $1-\theta(\delta)$ of order $\delta$, as the linear dependence on the mass in~\eqref{eq:key} suggests, rather than a higher power of $\delta$? The bound of~\cite{N26}, a contraction by the factor $1-\delta^L(1-\sigma)$ every $L$ steps, where $A^L$ is positive on each cyclic class and $\sigma<1$ is the norm of $A^L$ on vectors with zero class sums, gives $1-\theta(\delta)\ge\delta^L(1-\sigma)/L$; the question is whether the exponent can be taken to be $1$. The proof of~\eqref{eq:key} excludes lossless orbits; when (2) fails such orbits exist, namely the periodic points outside $M$, and inputs close to them follow them for a time that depends on $\delta$ in a way we have not quantified.
+
+\item \emph{Higher degree.} For bistochastic polynomial stochastic operators of degree $d\ge3$ (polynomial maps of $\Delta$ with nonnegative coefficients and $V(x)\prec x$), Lemma~\ref{lem:phase}, Lemma~\ref{lem:supp} and Proposition~\ref{prop:pi} hold with the same proofs, so a permutation $\pi$ with $\pi S=F(S)$ on $\cR$ exists. Does every periodic point satisfy $V(x)=\pi x$, and is the periodic set described by conditions on unions of at most $d$ level sets? The proof of Theorem~\ref{thm:periodic} uses Lemma~\ref{lem:face}, whose rigidity argument does not extend to $d\ge3$: for degree $d$, $G_v$ is a polynomial of degree $d-1$ in $t$, and reaching an extreme point of $P_{S\to S'}(v)$ at an interior parameter no longer forces $G_v$ to be constant. The interpolation in Lemma~\ref{lem:segment} likewise needs more than three points.
+
+\item \emph{Proportions of the three cases.} Among the quadratic bistochastic operators with coefficients in $\{0,\frac12,1\}$, a family containing all extreme points by~\cite[Theorem~9]{GMR11}, what proportion falls into each case of Theorem~\ref{thm:trichotomy} as $m\to\infty$? Does the proportion satisfying (2) tend to zero? For $m=3$ the counts are $108$, $6$ and $264$ out of $378$. Theorem~\ref{thm:algorithm} decides each operator, and bistochasticity of a given array is decidable (it is a first-order statement over the reals), so for fixed $m$ the census is a finite computation. What is missing is a structural description of the bistochastic zero patterns: the coefficient inequalities of~\cite{Gan93,GS10} are necessary but, for $m\ge4$, not sufficient (Remark~\ref{rem:notsufficient}), so the counts cannot be read off a known polytope.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+The programs cited in the remarks are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}. All of them use only the Python standard library (Python 3.10 or later) and run in a few seconds.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:periodic}, \ref{thm:periods}, \ref{thm:uniform}, \ref{thm:onen}, \ref{thm:trichotomy} and~\ref{thm:algorithm}, Proposition~\ref{prop:three} and the programs of the remarks, except \texttt{independent\_checks.py}, were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the program \texttt{independent\_checks.py}. No proof assistant was used. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ASZT16}
+R.~Abdulghafor, F.~Shahidi, A.~Zeki and S.~Turaev,
+\emph{Dynamics of doubly stochastic quadratic operators on a finite-dimensional simplex},
+Open Math.\ \textbf{14} (2016), 509--519. \url{https://doi.org/10.1515/math-2016-0045}
+
+\bibitem{Gan93}
+R.~N.~Ganikhodzhaev,
+\emph{On the definition of bistochastic quadratic operators},
+Russian Math.\ Surveys \textbf{48} (1993), no.~4, 244--246. \url{https://doi.org/10.1070/RM1993v048n04ABEH001058}
+
+\bibitem{GMR11}
+R.~Ganikhodzhaev, F.~Mukhamedov and U.~Rozikov,
+\emph{Quadratic stochastic operators and processes: results and open problems},
+Infin.\ Dimens.\ Anal.\ Quantum Probab.\ Relat.\ Top.\ \textbf{14} (2011), no.~2, 279--335. \url{https://doi.org/10.1142/S0219025711004365}; arXiv:0902.4207.
+
+\bibitem{GS10}
+R.~Ganikhodzhaev and F.~Shahidi,
+\emph{Doubly stochastic quadratic operators and Birkhoff's problem},
+Linear Algebra Appl.\ \textbf{432} (2010), no.~1, 24--35. \url{https://doi.org/10.1016/j.laa.2009.07.002}; arXiv:0802.1100.
+
+\bibitem{Lan03}
+E.~Landau,
+\emph{\"Uber die Maximalordnung der Permutationen gegebenen Grades},
+Arch.\ Math.\ Phys.\ (3) \textbf{5} (1903), 92--103.
+
+\bibitem{Mak21}
+M.~Makhmudov,
+\emph{Description of the set of strictly regular quadratic bistochastic operators and examples},
+Discontinuity Nonlinearity Complex.\ \textbf{10} (2021), no.~3. \url{https://doi.org/10.5890/DNC.2021.09.006}; arXiv:2001.10444.
+
+\bibitem{MOA11}
+A.~W.~Marshall, I.~Olkin and B.~C.~Arnold,
+\emph{Inequalities: Theory of Majorization and Its Applications}, 2nd ed.,
+Springer Series in Statistics, Springer, New York, 2011. \url{https://doi.org/10.1007/978-0-387-68276-1}
+
+\bibitem{Mil87}
+W.~Miller,
+\emph{The maximum order of an element of a finite symmetric group},
+Amer.\ Math.\ Monthly \textbf{94} (1987), no.~6, 497--506. \url{https://doi.org/10.1080/00029890.1987.12000673}
+
+\bibitem{N26}
+NOELOO6,
+\emph{Computing the exact limiting cycle of a bistochastic quadratic operator},
+manuscript submitted on 1 December 2026 as pull request~3137 to the GitHub repository Okidoki9903/unsolved-science, \url{https://github.com/Okidoki9903/unsolved-science/pull/3137}; text at \url{https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30051/bistochastic-periodic-limits}.
+
+\bibitem{Sab16}
+M.~Saburov,
+\emph{Dynamics of double stochastic operators},
+J.\ Phys.\ Conf.\ Ser.\ \textbf{697} (2016), 012014. \url{https://doi.org/10.1088/1742-6596/697/1/012014}
+
+\bibitem{Sab17}
+M.~Saburov,
+\emph{On regularity of diagonally positive quadratic doubly stochastic operators},
+Results Math.\ \textbf{72} (2017), no.~4, 1907--1918. \url{https://doi.org/10.1007/s00025-017-0723-3}
+
+\bibitem{Sab18}
+M.~Saburov,
+\emph{On regularity of positive quadratic doubly stochastic operators},
+Math.\ Notes \textbf{103} (2018), 328--333. \url{https://doi.org/10.1134/S0001434618010376}
+
+\bibitem{Sch02}
+H.~Schneider,
+\emph{Wielandt's proof of the exponent inequality for primitive nonnegative matrices},
+Linear Algebra Appl.\ \textbf{353} (2002), 5--10. \url{https://doi.org/10.1016/S0024-3795(02)00414-7}
+
+\bibitem{Sen81}
+E.~Seneta,
+\emph{Non-negative Matrices and Markov Chains}, 2nd ed.,
+Springer Series in Statistics, Springer, New York, 1981. \url{https://doi.org/10.1007/0-387-32792-4}
+
+\bibitem{SG12}
+F.~Shahidi and R.~Ganikhodzhaev,
+\emph{The dynamics of doubly stochastic operators on finite dimensional simplex},
+preprint, 2012, arXiv:1211.5639 (withdrawn).
+
+\bibitem{Wie50}
+H.~Wielandt,
+\emph{Unzerlegbare, nicht negative Matrizen},
+Math.\ Z.\ \textbf{52} (1950), 642--648. \url{https://doi.org/10.1007/BF02230720}
+
+\bibitem{YHY14}
+P.~Yuan, Z.~He and L.~You,
+\emph{A conjecture on the primitive degree of tensors},
+Linear Algebra Appl.\ \textbf{450} (2014), 175--185. \url{https://doi.org/10.1016/j.laa.2014.03.006}; arXiv:1310.8461.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\end{document}

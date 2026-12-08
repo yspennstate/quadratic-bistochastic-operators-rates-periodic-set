@@ -1,0 +1,5 @@
+stochastic tensors tested 46656
+bistochastic tensors 378
+geometric 108
+nonuniform 264
+reciprocal 6

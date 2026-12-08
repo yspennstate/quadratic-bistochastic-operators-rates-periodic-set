@@ -1,0 +1,12 @@
+check	n_or_case	value	expected	agree
+sharp_example_worst_error	1	0.176776695297	0.176776695297	True
+sharp_example_worst_error	2	0.104756560176	0.104756560176	True
+sharp_example_worst_error	5	0.0473617260633	0.0473617260633	True
+sharp_example_worst_error	20	0.0126905290046	0.0126905290046	True
+sharp_example_worst_error	80	0.00323144993936	0.00323144993936	True
+sharp_example_n_times_error	1000000	0.260129917	0.260130048	True
+interior_example_period	m=7	6	6	True
+interior_example_majorization	2000 random	True	True	True
+closed_example_period	m=7	12	12	True
+closed_example_majorization	2000 random	True	True	True
+closed_example_nonlinear	W(midpoint)[2]	1/6	1/6	True

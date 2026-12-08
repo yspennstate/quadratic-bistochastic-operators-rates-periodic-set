@@ -1,0 +1,12 @@
+family	maps	recurrent_faces	geometric	reciprocal	nonuniform
+half_integral_m3	378	978	108	6	264
+held_out_m4	72	198	47	0	25
+held_out_m5	72	232	41	2	29
+held_out_m6	72	360	48	4	20
+block_m7	2	87	0	0	2
+eta	class	exact_trajectories	last_n	n_times_max_error
+1	reciprocal	5	24	0.2942626870921497
+1/2	geometric	5	24	1.7539422934779507e-08
+alternating_channels	individual_primitive	return_rate_class
+two_three_type_parts	[False, False]	geometric
+two_three_type_parts	[True, True]	reciprocal
